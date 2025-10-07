@@ -1,25 +1,35 @@
 import processing.javafx.*;
 
-Mover[] movers;
-int numberOfMovers = 100;
+ArrayList<Mover> movers;
 
-void setup(){
-  size(800,800,P3D);
-  movers = new Mover[numberOfMovers];
-  
+int numberOfMovers = 50;
+
+void setup() {
+  size(800, 800, FX2D);
+  movers = new ArrayList();
+
   int i = 0;
-  while(i < numberOfMovers){
-    movers[i] = new Mover();
+  while (i < numberOfMovers) {
+    movers.add(new Mover());
     i++;
   }
 }
-void draw(){
+void draw() {
   background(#3C62CE);
   int i = 0;
-  while(i < numberOfMovers){
-    movers[i].act();
-    movers[i].showBody();
-    movers[i].showConnections();
-    i++;
+  while (i < movers.size()) {
+    Mover m = movers.get(i);
+    m.act();
+    m.showBody();
+    m.showConnections();
+    if (m.alive == false) {
+      movers.remove(i);
+    } else {
+      i++;
+    }
   }
+}
+
+void mouseReleased() {
+  //movers.remove();
 }

@@ -5,16 +5,36 @@ class Mover {
   PVector vel;
   float vx, vy;
   float d;
+  boolean alive;
 
   Mover() {
     d = 100;
     loc = new PVector (random(0, width), random(0, height));
-    vel = new PVector (3,0);
+    vel = new PVector (1, 0);
+    vel.setMag(random(1, 5));
+    vel.rotate(radians(random(0, 360)));
+    alive = true;
   }
+  Mover(float x, float y) {
+    d = 100;
+    loc = new PVector (x, y);
+    vel = new PVector (1, 0);
+    vel.setMag(random(1, 5));
+    vel.rotate(radians(random(0, 360)));
+    alive = true;
+  }
+
 
   void act() {
     move();
     bounceOfEdge();
+    checkForDeletion();
+  }
+  
+  void checkForDeletion(){
+    if (dist(loc.x,loc.y,mouseX,mouseY) < d/2 && mousePressed){
+      alive = false; 
+    }
   }
 
   void move() {
@@ -35,13 +55,14 @@ class Mover {
 
   void showConnections() {
     int i = 0;
-    while (i < numberOfMovers) {
-      float dist = dist(loc.x, loc.y, movers[i].loc.x, movers[i].loc.y);
+    while (i < movers.size()) {
+      Mover other = movers.get(i);
+      float dist = dist(loc.x, loc.y, other.loc.x, other.loc.y);
       if (dist <= 200) {
         float a = map(dist, 0, 200, 255, 0);
         stroke(255, a);
         strokeWeight(2);
-        line(loc.x, loc.y, movers[i].loc.x, movers[i].loc.y);
+        line(loc.x, loc.y, other.loc.x, other.loc.y);
       }
       i++;
     }
